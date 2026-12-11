@@ -4,19 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sophie Wolf – Marketing Managerin | Creative Marketing Specialist</title>
-  <meta name="description" content="Portfolio von Sophie Wolf – Creative Marketing Specialist (Web, Content & Events) aus dem Bodenseeraum. 8+ Jahre Erfahrung in Design, Events, Web & CRM." />
+  <meta name="description" content="Portfolio von Sophie Wolf – Creative Marketing Specialist (Web, Content & Events) aus dem Bodenseeraum. 11+ Jahre Erfahrung in Design, Events, Web & CRM." />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="assets/svg/wolf.svg" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://sophiewolf.me/" />
   <meta property="og:title"       content="Sophie Wolf – Marketing Managerin | Creative Marketing Specialist" />
-  <meta property="og:description" content="8+ Jahre Erfahrung in Marketing, Design, Events, Web & CRM. Schauen Sie sich meine Projekte an." />
-  <meta property="og:image"       content="https://sophiewolf.me/assets/jpg/Sophie-wolf-2026-og.jpg" />
+  <meta property="og:description" content="11+ Jahre Erfahrung in Marketing, Design, Events, Web & CRM. Schau dir meine Projekte an." />
+  <meta property="og:image"       content="https://sophiewolf.me/assets/jpg/Sophie-wolf-2026-og-1200x630.jpg" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"    content="Sophie Wolf – Porträt" />
+  <meta property="og:locale"      content="de_DE" />
   <meta name="twitter:card"       content="summary_large_image" />
   <meta name="twitter:title"      content="Sophie Wolf – Marketing Managerin | Creative Marketing Specialist" />
-  <meta name="twitter:description" content="8+ Jahre Erfahrung in Marketing, Design, Events, Web & CRM." />
-  <meta name="twitter:image"      content="https://sophiewolf.me/assets/jpg/Sophie-wolf-2026-og.jpg" />
+  <meta name="twitter:description" content="11+ Jahre Erfahrung in Marketing, Design, Events, Web & CRM." />
+  <meta name="twitter:image"      content="https://sophiewolf.me/assets/jpg/Sophie-wolf-2026-og-1200x630.jpg" />
 
   <!-- Fonts: system stack, keine externen Anfragen -->
   <style>
@@ -1143,7 +1148,7 @@
         align-items: center;
         gap: 1rem;
       }
-      .contact-card h4 {
+      .contact-card h2 {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
@@ -1382,14 +1387,154 @@
       .about-section .about-inner,
       .portfolio-section .portfolio-inner { padding-inline: 0; }
     }
+
+    /* ─── Überarbeitung 12/2026 ─────────────────────────────────────── */
+
+    /* Logo als SVG (behält Grau + Türkis) */
+    .logo-sw img { filter: none; opacity: 0.9; width: 5rem; height: auto; }
+    /* Mobil: Logo passt in die Leiste und überdeckt keinen Inhalt mehr */
+    @media (max-width: 767px) {
+      .logo-sw { top: 0.3rem; left: 0.75rem; width: 2.75rem; }
+      .logo-sw img { width: 2.75rem; }
+      .site-nav { padding-left: 4rem; min-height: 52px; }
+    }
+
+    /* Hero: Unterzeile + Scroll-Hinweis */
+    header { position: relative; }
+    .hero-sub {
+      margin: 1.75rem 0 0;
+      font-size: clamp(1rem, 0.85rem + 0.8vw, 1.35rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: color-mix(in oklch, canvasText 72%, transparent);
+    }
+    .hero-sub__br { display: none; }
+    @media (max-width: 600px) {
+      .hero-sub__sep { display: none; }
+      .hero-sub__br { display: inline; }
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      translate: -50% 0;
+      width: 2.75rem; height: 2.75rem;
+      display: grid; place-items: center;
+      border-radius: 999px;
+      border: 1px solid color-mix(in oklch, canvasText 30%, transparent);
+      color: canvasText;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .hero-scroll:is(:hover, :focus-visible) { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-scroll { animation: hero-bob 2.4s ease-in-out infinite; }
+      @keyframes hero-bob { 50% { translate: -50% 6px; } }
+    }
+
+    /* Fokus-Rahmen für Tastatur */
+    :where(a, button, [tabindex="0"]):focus-visible {
+      outline: 2px solid #0ad9c2;
+      outline-offset: 3px;
+    }
+
+    /* Portfolio: Bilder lassen sich vergrößern */
+    .portfolio-card { cursor: default; }
+    [data-zoom] { cursor: zoom-in; }
+    .event-gallery__main img { transition: opacity 0.25s; }
+    .event-gallery__main img.is-fading { opacity: 0; }
+    .event-gallery__thumbs img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .photo-credit {
+      font-size: 0.7rem;
+      color: color-mix(in oklch, canvasText 55%, transparent);
+      margin: 0.35rem 0 0;
+      text-align: right;
+    }
+
+    /* Lightbox */
+    .lightbox [hidden] { display: none; }
+    .lightbox__img { cursor: default; }
+    .lightbox__video {
+      max-width: min(90vw, 420px);
+      max-height: 88vh;
+      border-radius: 0.6rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      background: #000;
+    }
+    .lightbox__close { width: 2.75rem; height: 2.75rem; top: 0.9rem; right: 1.2rem; }
+
+    /* Über mich (vorher Inline-Styles) */
+    .about-text { display: flex; flex-direction: column; gap: 1.25rem; }
+    .about-quote { margin: 0; }
+    .about-linkedin-btn--desktop { align-self: flex-start; }
+    .btn-icon { vertical-align: -2px; margin-right: 0.4em; }
+
+    /* Sprachkenntnisse als Balken */
+    .lang-list { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.95rem; }
+    .lang-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 0.4rem 0.75rem;
+    }
+    .lang-row__name { font-weight: 600; font-size: 0.95rem; }
+    .lang-row__level { font-size: 0.8rem; color: color-mix(in oklch, canvasText 65%, transparent); }
+    .lang-bar {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 999px;
+      background: light-dark(#e5e5e5, #222);
+      overflow: hidden;
+    }
+    .lang-bar i {
+      display: block;
+      height: 100%;
+      width: calc(var(--level) * 100%);
+      border-radius: inherit;
+      background: #0ad9c2;
+    }
+
+    /* Weniger Leerraum zwischen Über mich und Skills */
+    .lang-cert-grid { margin-bottom: 0; }
+    .about-section { padding-bottom: 24px; }
+    .skills-section { padding-top: 56px; }
+
+    /* Skills: Bildausschnitt Web-Karte */
+    .skill-flip__img--web { object-position: 62% 12%; }
+
+    /* Referenzen + Kontakt */
+    h2.section-label { font-size: 0.8rem; font-weight: 400; margin: 0 0 0.5rem; }
+    .quotes-sub { font-size: 0.82rem; margin: 0.25rem 0 0; color: color-mix(in oklch, canvasText 60%, transparent); }
+    .contact-inner--single { grid-template-columns: 1fr; max-width: 480px; margin: auto; }
+
+    /* Footer: lesbarer Kontrast */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: 1.25rem 2rem 2rem;
+      opacity: 1;
+      font-size: 0.85rem;
+      text-align: center;
+      color: color-mix(in oklch, canvasText 70%, transparent);
+    }
+    /* Portfolio-Raster: 3×3 statt 4+4+1 */
+    .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .portfolio-grid { grid-template-columns: 1fr; } }
+
+    .site-footer__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .site-footer__note { font-size: 0.78rem; color: color-mix(in oklch, canvasText 58%, transparent); }
   </style>
 </head>
 
 <body>
 
   <!-- Fixed logo -->
-  <a class="logo-sw" href="#" rel="noreferrer noopener">
-    <img src="assets/png/wolf.png" alt="Sophie Wolf" />
+  <a class="logo-sw" href="#" aria-label="Sophie Wolf – nach oben">
+    <img src="assets/svg/wolf-logo.svg" alt="" width="80" height="80" />
   </a>
 
   <!-- Navigation -->
@@ -1404,23 +1549,29 @@
   </nav>
 
   <!-- Mobile Menü Overlay -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
     <a href="#portfolio">Portfolio</a>
     <a href="#about">Lebenslauf</a>
     <a href="#skills">Skills</a>
     <a href="#contact" class="nav-cta">Kontakt</a>
-  </div>
+  </nav>
 
   <!-- ① Hero -->
   <header>
-    <h1 class="fluid">I am<br />Sophie.</h1>
+    <div class="hero">
+      <h1 class="fluid" lang="en">I am<br />Sophie.</h1>
+      <p class="hero-sub">Creative Marketing Specialist<span class="hero-sub__sep"> · </span><br class="hero-sub__br" />Web, Content &amp; Events · Bodensee</p>
+    </div>
+    <a href="#intro" class="hero-scroll" aria-label="Weiter nach unten scrollen">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </a>
   </header>
 
   <main>
 
     <!-- ② Scroll-Wörter Animation -->
-    <section class="scroll-words content fluid">
-      <h2><span aria-hidden="true">I am&nbsp;</span><span class="sr-only">Sophie Wolf — I</span></h2>
+    <section class="scroll-words content fluid" id="intro" lang="en">
+      <h2><span aria-hidden="true">I am&nbsp;</span><span class="sr-only">I am creative, strategic, organized, curious, hands-on and versatile.</span></h2>
       <ul aria-hidden="true" style="--count: 21">
         <li style="--i: 0">creative.</li>
         <li style="--i: 1">strategic.</li>
@@ -1446,8 +1597,6 @@
       </ul>
     </section>
 
-
-    <!-- ③ Scroll-Words folgt direkt, Skills-Slider kommt nach Portfolio -->
 
     <!-- ⑤ Portfolio / Meine Arbeiten -->
     <section class="portfolio-section" id="portfolio">
@@ -1492,17 +1641,17 @@
             </div>
           </div>
           <div class="event-gallery">
-            <div class="event-gallery__main">
-              <img src="assets/jpg/publikum-uebersicht-netforum.jpg" alt="netforum 2025 – Publikumsübersicht" id="gallery-main" />
+            <div class="event-gallery__main" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/publikum-uebersicht-netforum.webp" data-full="assets/webp/publikum-uebersicht-netforum.webp" alt="netforum 2025 – Publikumsübersicht" id="gallery-main" width="1000" height="422" />
             </div>
             <div class="event-gallery__thumbs" id="gallery-thumbs">
-              <img src="assets/jpg/publikum-uebersicht-netforum.jpg" alt="Publikumsübersicht" class="active" />
-              <img src="assets/webp/gabriel-publikum-uebersicht-netforum.webp" alt="Gabriel & Publikum" />
-              <img src="assets/webp/guttenberg-publikum-uebersicht-netforum.webp" alt="Guttenberg & Publikum" />
-              <img src="assets/webp/galadinner-netforum.webp" alt="Galadinner" />
-              <img src="assets/webp/podiumdiskussion-netforum.webp" alt="Podiumsdiskussion" />
-              <img src="assets/webp/jan-moll-praesentation-netforum2025.webp" alt="Präsentation Jan Moll" />
-              <img src="assets/webp/Auswahl-Printmaterial-netforum.webp" alt="Printmaterial Auswahl" />
+              <img src="assets/webp/thumb/publikum-uebersicht-netforum.webp" data-src="assets/webp/sm/publikum-uebersicht-netforum.webp" data-full="assets/webp/publikum-uebersicht-netforum.webp" alt="Publikumsübersicht" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="true" class="active" />
+              <img src="assets/webp/thumb/gabriel-publikum-uebersicht-netforum.webp" data-src="assets/webp/sm/gabriel-publikum-uebersicht-netforum.webp" data-full="assets/webp/gabriel-publikum-uebersicht-netforum.webp" alt="Gabriel &amp; Publikum" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
+              <img src="assets/webp/thumb/guttenberg-publikum-uebersicht-netforum.webp" data-src="assets/webp/sm/guttenberg-publikum-uebersicht-netforum.webp" data-full="assets/webp/guttenberg-publikum-uebersicht-netforum.webp" alt="Guttenberg &amp; Publikum" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
+              <img src="assets/webp/thumb/galadinner-netforum.webp" data-src="assets/webp/sm/galadinner-netforum.webp" data-full="assets/webp/galadinner-netforum.webp" alt="Galadinner" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
+              <img src="assets/webp/thumb/podiumdiskussion-netforum.webp" data-src="assets/webp/sm/podiumdiskussion-netforum.webp" data-full="assets/webp/podiumdiskussion-netforum.webp" alt="Podiumsdiskussion" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
+              <img src="assets/webp/thumb/jan-moll-praesentation-netforum2025.webp" data-src="assets/webp/sm/jan-moll-praesentation-netforum2025.webp" data-full="assets/webp/jan-moll-praesentation-netforum2025.webp" alt="Präsentation Jan Moll" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
+              <img src="assets/webp/thumb/Auswahl-Printmaterial-netforum.webp" data-src="assets/webp/sm/Auswahl-Printmaterial-netforum.webp" data-full="assets/webp/Auswahl-Printmaterial-netforum.webp" alt="Printmaterial Auswahl" loading="lazy" width="240" height="135" tabindex="0" role="button" aria-pressed="false" />
             </div>
             <div class="netforum-stats">
               <div class="netforum-stat">
@@ -1526,17 +1675,17 @@
                 <span class="netforum-stat__label">Bühnen</span>
               </div>
             </div>
-            <p style="font-size:0.65rem;opacity:0.3;margin-top:0.35rem;text-align:right;">© Fotos: dtm Datentechnik Moll GmbH</p>
+            <p class="photo-credit">© Fotos: dtm Datentechnik Moll GmbH</p>
           </div>
         </div>
 
         <!-- Print & Corporate Design Grid -->
-        <p class="portfolio-grid-header">Print &amp; Corporate Design</p>
+        <p class="portfolio-grid-header">Corporate Design · Print, Web &amp; Social</p>
         <div class="portfolio-grid">
 
           <!-- 1) DTM Website (Browser-Kachel mit Auto-Galerie) -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img portfolio-card__img--browser">
+            <div class="portfolio-card__img portfolio-card__img--browser" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
               <div class="card-browser-bar">
                 <span class="browser-dot"></span>
                 <span class="browser-dot"></span>
@@ -1544,15 +1693,15 @@
                 <span class="card-browser-url">www.dtm-group.de</span>
               </div>
               <div class="card-gallery" id="dtm-gallery">
-                <img src="assets/webp/dtm-preview.webp" alt="DTM Startseite" class="active" />
-                <img src="assets/webp/website-sample1.webp" alt="Ansicht 1" />
-                <img src="assets/webp/website-sample2.webp" alt="Ansicht 2" />
-                <img src="assets/webp/website-sample3.webp" alt="Ansicht 3" />
+                <img src="assets/webp/sm/dtm-preview.webp" data-full="assets/webp/dtm-preview.webp" loading="lazy" width="1000" height="662" alt="DTM Startseite" class="active" />
+                <img src="assets/webp/sm/website-sample1.webp" data-full="assets/webp/website-sample1.webp" loading="lazy" width="1000" height="836" alt="Ansicht 1" />
+                <img src="assets/webp/sm/website-sample2.webp" data-full="assets/webp/website-sample2.webp" loading="lazy" width="1000" height="856" alt="Ansicht 2" />
+                <img src="assets/webp/sm/website-sample3.webp" data-full="assets/webp/website-sample3.webp" loading="lazy" width="1000" height="853" alt="Ansicht 3" />
               </div>
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Website</p>
-              <h4 class="portfolio-card__title">DTM Website</h4>
+              <h3 class="portfolio-card__title">DTM Website</h3>
               <a href="https://www.dtm-group.de" target="_blank" rel="noopener noreferrer" class="portfolio-card__link">
                 Website ansehen →
               </a>
@@ -1561,17 +1710,17 @@
 
           <!-- 2) Fahrzeugbeklebung (Auto-Galerie + Video-Button) -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
               <div class="card-gallery" id="vehicle-gallery">
-                <img src="assets/webp/fahrzeugbeklebung-Seite1.webp" alt="Seite links" class="active" />
-                <img src="assets/webp/fahrzeugbeklebung-Seite2.webp" alt="Seite rechts" />
-                <img src="assets/webp/fahrzeugbeklebung-hinten.webp" alt="Hinten" />
+                <img src="assets/webp/sm/fahrzeugbeklebung-Seite1.webp" data-full="assets/webp/fahrzeugbeklebung-Seite1.webp" loading="lazy" width="1000" height="562" alt="Seite links" class="active" />
+                <img src="assets/webp/sm/fahrzeugbeklebung-Seite2.webp" data-full="assets/webp/fahrzeugbeklebung-Seite2.webp" loading="lazy" width="1000" height="562" alt="Seite rechts" />
+                <img src="assets/webp/sm/fahrzeugbeklebung-hinten.webp" data-full="assets/webp/fahrzeugbeklebung-hinten.webp" loading="lazy" width="1000" height="562" alt="Hinten" />
               </div>
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Corporate Design · Print</p>
-              <h4 class="portfolio-card__title">Fahrzeugbeklebung</h4>
-              <button class="portfolio-card__link" onclick="openLightbox('assets/mp4/Fahrzeugbeklebung.mp4','','video')">
+              <h3 class="portfolio-card__title">Fahrzeugbeklebung</h3>
+              <button type="button" class="portfolio-card__link" data-video="assets/mp4/Fahrzeugbeklebung.mp4">
                 Video ansehen →
               </button>
             </div>
@@ -1579,97 +1728,84 @@
 
           <!-- 3) Messe-Lightboxen (Auto-Galerie) -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
               <div class="card-gallery" id="lightboxen-gallery">
-                <img src="assets/webp/lightboxen-quadratisch.webp" alt="Lightbox quadratisch" class="active" />
-                <img src="assets/webp/lightboxen-schmal.webp" alt="Lightbox schmal" />
+                <img src="assets/webp/sm/lightboxen-quadratisch.webp" data-full="assets/webp/lightboxen-quadratisch.webp" loading="lazy" width="1000" height="502" alt="Lightbox quadratisch" class="active" />
+                <img src="assets/webp/sm/lightboxen-schmal.webp" data-full="assets/webp/lightboxen-schmal.webp" loading="lazy" width="1000" height="627" alt="Lightbox schmal" />
               </div>
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Print · Messe · Corporate Design</p>
-              <h4 class="portfolio-card__title">Messe-Lightboxen</h4>
+              <h3 class="portfolio-card__title">Messe-Lightboxen</h3>
             </div>
           </div>
 
-          <!-- 2) Vaiking Messekarte -->
+          <!-- 4) Vaiking Messekarte -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
-              <img src="assets/webp/Visitenkarte-Vaiking.webp" alt="Vaiking Messekarte" />
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/Visitenkarte-Vaiking.webp" data-full="assets/webp/Visitenkarte-Vaiking.webp" loading="lazy" width="1000" height="752" alt="Vaiking Messekarte" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Corporate Design · Messe</p>
-              <h4 class="portfolio-card__title">Vaiking – Messekarte</h4>
+              <h3 class="portfolio-card__title">Vaiking – Messekarte</h3>
             </div>
           </div>
 
-          <!-- 3) DTM Printbroschüren -->
+          <!-- 5) DTM Printbroschüren -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
-              <img src="assets/webp/dtm-broschueren.webp" alt="DTM Printbroschüren" />
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/dtm-broschueren.webp" data-full="assets/webp/dtm-broschueren.webp" loading="lazy" width="1000" height="562" alt="DTM Printbroschüren" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Print · Corporate Design</p>
-              <h4 class="portfolio-card__title">DTM – Printbroschüren</h4>
+              <h3 class="portfolio-card__title">DTM – Printbroschüren</h3>
             </div>
           </div>
 
-          <!-- 4) DTM Werbemittel -->
+          <!-- 6) DTM Werbemittel -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
-              <img src="assets/webp/dtm-werbemittel.webp" alt="DTM Werbemittel – Sonnenbrille, Meterstab, Kugelschreiber" />
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/dtm-werbemittel.webp" data-full="assets/webp/dtm-werbemittel.webp" loading="lazy" width="1000" height="562" alt="DTM Werbemittel – Sonnenbrille, Meterstab, Kugelschreiber" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Corporate Design · Werbemittel</p>
-              <h4 class="portfolio-card__title">DTM – Werbemittel</h4>
+              <h3 class="portfolio-card__title">DTM – Werbemittel</h3>
             </div>
           </div>
 
-          <!-- 5) Stellenanzeige -->
+          <!-- 7) Stellenanzeige -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
-              <img src="assets/webp/Stellenanzeige-DH-Studium.webp" alt="Stellenanzeige DH Studium" />
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/Stellenanzeige-DH-Studium.webp" data-full="assets/webp/Stellenanzeige-DH-Studium.webp" loading="lazy" width="1000" height="1090" alt="Stellenanzeige DH Studium" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Print · Recruiting</p>
-              <h4 class="portfolio-card__title">Stellenanzeige DH-Studium</h4>
+              <h3 class="portfolio-card__title">Stellenanzeige DH-Studium</h3>
             </div>
           </div>
 
-          <!-- 6) Adventskalender -->
+          <!-- 8) Adventskalender -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img">
-              <img src="assets/webp/adventskalender.webp" alt="Adventskalender" />
+            <div class="portfolio-card__img" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/adventskalender.webp" data-full="assets/webp/adventskalender.webp" loading="lazy" width="1000" height="767" alt="Adventskalender" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Print · Corporate Design</p>
-              <h4 class="portfolio-card__title">Adventskalender</h4>
+              <h3 class="portfolio-card__title">Adventskalender</h3>
             </div>
           </div>
 
-          <!-- 7) Social Media -->
+          <!-- 9) Social Media -->
           <div class="portfolio-card">
-            <div class="portfolio-card__img portfolio-card__img--contain">
-              <img src="assets/webp/socials-dtm.webp" alt="Social Media DTM" />
+            <div class="portfolio-card__img portfolio-card__img--contain" data-zoom tabindex="0" role="button" aria-label="Bild vergrößern">
+              <img src="assets/webp/sm/socials-dtm.webp" data-full="assets/webp/socials-dtm.webp" loading="lazy" width="720" height="900" alt="Social Media DTM" />
             </div>
             <div class="portfolio-card__info">
               <p class="portfolio-card__cat">Social Media · Analyse · Team</p>
-              <h4 class="portfolio-card__title">Social Media – Betreuung &amp; Auswertung</h4>
+              <h3 class="portfolio-card__title">Social Media – Betreuung &amp; Auswertung</h3>
             </div>
           </div>
 
-          <!-- Mehr kommt noch – Platzhalter -->
-          <div class="portfolio-card portfolio-card--add">
-            <div class="portfolio-card__img">
-              <div class="portfolio-card__placeholder">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                Newsletter, Broschüren &amp; mehr folgen
-              </div>
-            </div>
-            <div class="portfolio-card__info">
-              <p class="portfolio-card__cat">Kommt bald</p>
-              <h4 class="portfolio-card__title">Weitere Projekte</h4>
-            </div>
-          </div>
 
         </div><!-- /portfolio-grid -->
       </div>
@@ -1693,12 +1829,12 @@
             </a>
           </div>
           <!-- Text-Spalte: Quote + Desktop-Button -->
-          <div style="display:flex;flex-direction:column;gap:1.25rem;">
-            <p class="about-quote" style="margin:0">
+          <div class="about-text">
+            <p class="about-quote">
               Kreativ, strategisch, hands-on — <em>neugierig auf neue Perspektiven und auf der Suche nach den nächsten Herausforderungen, die mich wachsen lassen.</em>
             </p>
-            <a href="https://www.linkedin.com/in/sophie-wolf-marketing/" target="_blank" rel="noopener noreferrer" class="portfolio-btn about-linkedin-btn--desktop" style="align-self:flex-start;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:0.4em;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a href="https://www.linkedin.com/in/sophie-wolf-marketing/" target="_blank" rel="noopener noreferrer" class="portfolio-btn about-linkedin-btn--desktop">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               Auf LinkedIn vernetzen
             </a>
           </div>
@@ -1707,15 +1843,15 @@
         <!-- Stats -->
         <div class="about-stats">
           <div class="stat-card">
-            <span class="stat-card__number" data-count="8" data-suffix="+">8+</span>
-            <span class="stat-card__label">Jahre Marketing &amp; Design</span>
+            <span class="stat-card__number" data-count="11" data-suffix="+" data-since="2015-10">11+</span>
+            <span class="stat-card__label">Jahre Marketing-Erfahrung</span>
           </div>
           <div class="stat-card">
             <span class="stat-card__number" data-count="3">3</span>
             <span class="stat-card__label">Qualifikationen &amp; Abschlüsse</span>
           </div>
           <div class="stat-card">
-            <span class="stat-card__number" data-count="10" data-suffix="+">10+</span>
+            <span class="stat-card__number" data-count="50" data-suffix="+">50+</span>
             <span class="stat-card__label">Tools &amp; Technologien</span>
           </div>
           <div class="stat-card">
@@ -1778,59 +1914,33 @@
             <!-- Sprachkenntnisse -->
             <div class="about-languages">
               <p class="skills-group__label">Sprachkenntnisse</p>
-              <div class="language-circles">
-
-                <div class="lang-circle">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="lang-track" cx="50" cy="50" r="42" fill="none" stroke-width="5"/>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ad9c2" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-                    <circle class="lang-bg" cx="50" cy="50" r="36"/>
-                    <text x="50" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Deutsch</text>
-                    <text x="50" y="60" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.55">Muttersprache</text>
-                  </svg>
-                </div>
-
-                <div class="lang-circle">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="lang-track" cx="50" cy="50" r="42" fill="none" stroke-width="5"/>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ad9c2" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="26" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-                    <circle class="lang-bg" cx="50" cy="50" r="36"/>
-                    <text x="50" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Englisch</text>
-                    <text x="50" y="60" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.55">2000 – heute</text>
-                  </svg>
-                </div>
-
-                <div class="lang-circle">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="lang-track" cx="50" cy="50" r="42" fill="none" stroke-width="5"/>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ad9c2" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="145" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-                    <circle class="lang-bg" cx="50" cy="50" r="36"/>
-                    <text x="50" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Französisch</text>
-                    <text x="50" y="60" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.55">2006 – 2011</text>
-                  </svg>
-                </div>
-
-                <div class="lang-circle">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="lang-track" cx="50" cy="50" r="42" fill="none" stroke-width="5"/>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ad9c2" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="158" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-                    <circle class="lang-bg" cx="50" cy="50" r="36"/>
-                    <text x="50" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Spanisch</text>
-                    <text x="50" y="60" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.55">2011 – 2017</text>
-                  </svg>
-                </div>
-
-                <div class="lang-circle">
-                  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="lang-track" cx="50" cy="50" r="42" fill="none" stroke-width="5"/>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ad9c2" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="224" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-                    <circle class="lang-bg" cx="50" cy="50" r="36"/>
-                    <text x="50" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Chinesisch</text>
-                    <text x="50" y="60" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.55">2012 – 2013</text>
-                  </svg>
-                </div>
-
-              </div>
+              <ul class="lang-list">
+                <li class="lang-row" style="--level: 1.0">
+                  <span class="lang-row__name">Deutsch</span>
+                  <span class="lang-row__level">Muttersprache</span>
+                  <span class="lang-bar" aria-hidden="true"><i></i></span>
+                </li>
+                <li class="lang-row" style="--level: 0.9">
+                  <span class="lang-row__name">Englisch</span>
+                  <span class="lang-row__level">C1 · verhandlungssicher</span>
+                  <span class="lang-bar" aria-hidden="true"><i></i></span>
+                </li>
+                <li class="lang-row" style="--level: 0.45">
+                  <span class="lang-row__name">Französisch</span>
+                  <span class="lang-row__level">B1 · gute Kenntnisse</span>
+                  <span class="lang-bar" aria-hidden="true"><i></i></span>
+                </li>
+                <li class="lang-row" style="--level: 0.4">
+                  <span class="lang-row__name">Spanisch</span>
+                  <span class="lang-row__level">B1 · gute Kenntnisse</span>
+                  <span class="lang-bar" aria-hidden="true"><i></i></span>
+                </li>
+                <li class="lang-row" style="--level: 0.15">
+                  <span class="lang-row__name">Chinesisch</span>
+                  <span class="lang-row__level">A1 · Grundkenntnisse</span>
+                  <span class="lang-bar" aria-hidden="true"><i></i></span>
+                </li>
+              </ul>
             </div>
 
             <!-- Zertifikate -->
@@ -1888,7 +1998,7 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <img src="assets/webp/skill-web.webp" alt="" loading="lazy" width="2400" height="600" style="object-position:62% 12%" />
+                <img src="assets/webp/sm/skill-web.webp" alt="" loading="lazy" width="1600" height="400" class="skill-flip__img--web" />
                 <span class="skill-flip__label">Web &amp; Tech</span>
               </div>
             </div>
@@ -1901,10 +2011,10 @@
                   <h3 class="skill-card__title">Marketing, Content &amp; Events</h3>
                 </div>
                 <ul class="skill-card__tags">
-                  <li class="is-core">Social Media</li>
                   <li class="is-core">Event-Organisation</li>
                   <li class="is-core">Newsletter</li>
                   <li>Branding &amp; Markenführung</li>
+                  <li>Social Media</li>
                   <li>SEO &amp; GEO</li>
                   <li>Meta Business Suite</li>
                   <li>Werbung</li>
@@ -1913,7 +2023,6 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <!-- Bild tauschen: assets/webp/skill-marketing.webp (3:2, 1200×800 px) -->
                 <img src="assets/webp/ps-card__bg-marketing.webp" alt="" loading="lazy" />
                 <span class="skill-flip__label">Marketing, Content &amp; Events</span>
               </div>
@@ -1939,7 +2048,6 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <!-- Bild tauschen: assets/webp/skill-design.webp (3:2, 1200×800 px) -->
                 <img src="assets/webp/ps-card__bg-design.webp" alt="" loading="lazy" />
                 <span class="skill-flip__label">Design &amp; Video</span>
               </div>
@@ -1963,7 +2071,6 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <!-- Bild tauschen: assets/webp/skill-crm.webp (3:2, 1200×800 px) -->
                 <img src="assets/webp/ps-card__bg-crm.webp" alt="" loading="lazy" />
                 <span class="skill-flip__label">CRM &amp; Automatisierung</span>
               </div>
@@ -1987,7 +2094,6 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <!-- Bild tauschen: assets/webp/skill-ki.webp (3:2, 1200×800 px) -->
                 <img src="assets/webp/ps-card__bg-ki.webp" alt="" loading="lazy" />
                 <span class="skill-flip__label">Künstliche Intelligenz</span>
               </div>
@@ -2009,7 +2115,6 @@
                 </ul>
               </div>
               <div class="skill-flip__back" aria-hidden="true">
-                <!-- Bild tauschen: assets/webp/skill-personal.webp (3:2, 1200×800 px) -->
                 <img src="assets/webp/ps-card__bg-personal.webp" alt="" loading="lazy" />
                 <span class="skill-flip__label">Personal</span>
               </div>
@@ -2045,8 +2150,8 @@
     <!-- Referenz-Zitate -->
     <section class="quotes-section">
       <div class="quotes-inner">
-        <p class="section-label">Referenzen</p>
-        <p style="font-size:0.82rem;opacity:0.5;margin-top:0.25rem;margin-bottom:0;">Auszüge aus Arbeitszeugnissen</p>
+        <h2 class="section-label">Referenzen</h2>
+        <p class="quotes-sub">Auszüge aus Arbeitszeugnissen</p>
         <div class="quotes-grid">
           <div class="quote-card">
             <p class="quote-card__text">Bereits jetzt eine gesuchte Spezialistin auf ihrem Fachgebiet.</p>
@@ -2066,9 +2171,9 @@
 
     <!-- ⑦ Kontakt -->
     <section class="contact-section" id="contact">
-      <div class="contact-inner" style="grid-template-columns: 1fr; max-width: 480px; margin: auto;">
+      <div class="contact-inner contact-inner--single">
         <div class="contact-card">
-          <h4>Kontakt aufnehmen</h4>
+          <h2>Kontakt aufnehmen</h2>
           <p>Projekt, Zusammenarbeit oder einfach Hallo? Schreib mir gerne auf LinkedIn — ich freue mich über Nachrichten.</p>
           <a href="https://www.linkedin.com/in/sophie-wolf-marketing/" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn--primary">
             Schreib mir auf LinkedIn →
@@ -2079,83 +2184,182 @@
 
   </main>
 
-  <footer style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;padding:1rem 2rem;">
+  <footer class="site-footer">
     <span>© 2026 Sophie Wolf</span>
-    <span style="opacity:0.35;font-size:0.78rem;">Private Bewerbungsseite · keine Datenerhebung · Kontakt via LinkedIn</span>
+    <span class="site-footer__note">Private Bewerbungsseite · keine Cookies · kein Tracking · <a href="impressum.html">Impressum &amp; Datenschutz</a></span>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox__close" onclick="closeLightbox()" aria-label="Schließen">×</button>
-    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" style="display:none;" />
-    <video id="lightbox-video" controls playsinline onclick="event.stopPropagation()"
-      style="display:none; max-width:min(90vw,420px); max-height:88vh; border-radius:0.6rem; box-shadow:0 24px 60px rgba(0,0,0,0.6);">
-    </video>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht">
+    <button type="button" class="lightbox__close" aria-label="Schließen">×</button>
+    <img class="lightbox__img" alt="" hidden />
+    <video class="lightbox__video" controls playsinline preload="none" poster="assets/webp/fahrzeugbeklebung-poster.webp" hidden></video>
   </div>
   <script>
+    /* ── Lightbox (Bilder + Video) ───────────────────────────────── */
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = lb.querySelector('.lightbox__img');
+    const lbVid   = lb.querySelector('.lightbox__video');
+    const lbClose = lb.querySelector('.lightbox__close');
+    let lbLastFocus = null;
+
     function openLightbox(src, alt, type) {
-      const lb  = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      const vid = document.getElementById('lightbox-video');
+      lbLastFocus = document.activeElement;
       if (type === 'video') {
-        img.style.display = 'none';
-        vid.style.display = 'block';
-        vid.src = src;
-        vid.play();
+        lbImg.hidden = true;
+        lbVid.hidden = false;
+        lbVid.src = src;
+        lbVid.play().catch(() => {});
       } else {
-        vid.style.display = 'none'; vid.pause(); vid.src = '';
-        img.style.display = 'block';
-        img.src = src; img.alt = alt || '';
+        lbVid.pause();
+        lbVid.removeAttribute('src');
+        lbVid.hidden = true;
+        lbImg.hidden = false;
+        lbImg.src = src;
+        lbImg.alt = alt || '';
       }
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
+      lbClose.focus();
     }
     function closeLightbox() {
-      const vid = document.getElementById('lightbox-video');
-      vid.pause(); vid.src = '';
-      document.getElementById('lightbox').classList.remove('open');
+      if (!lb.classList.contains('open')) return;
+      lbVid.pause();
+      lbVid.removeAttribute('src');
+      lbVid.load();
+      lb.classList.remove('open');
       document.body.style.overflow = '';
+      if (lbLastFocus) lbLastFocus.focus();
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    lbClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeLightbox(); return; }
+      if (e.key === 'Tab') {
+        const items = [lbClose, lbVid].filter(el => !el.hidden);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Bildflächen öffnen die große Version
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      const open = () => {
+        const img = el.querySelector('img.active') || el.querySelector('img');
+        if (img) openLightbox(img.dataset.full || img.src, img.alt);
+      };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+    // Video-Buttons
+    document.querySelectorAll('[data-video]').forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(btn.dataset.video, '', 'video'));
+    });
   </script>
 
-  <!-- Dynamic employment duration -->
+  <!-- Dauer der aktuellen Stelle + Jahre Erfahrung -->
   <script>
     (() => {
+      // Volle Jahre seit Start (data-since="JJJJ-MM")
+      document.querySelectorAll('[data-since]').forEach(el => {
+        const [y, m] = el.dataset.since.split('-').map(Number);
+        const now = new Date();
+        let years = now.getFullYear() - y;
+        if (now.getMonth() + 1 < m) years--;
+        el.dataset.count = years;
+        el.textContent = years + (el.dataset.suffix || '');
+      });
+
       document.querySelectorAll('.timeline__duration[data-start]').forEach(el => {
         const [startYear, startMonth] = el.dataset.start.split('-').map(Number);
         const now = new Date();
         let years  = now.getFullYear() - startYear;
-        let months = now.getMonth() + 1 - startMonth; // getMonth() is 0-based
+        let months = now.getMonth() + 1 - startMonth; // getMonth() beginnt bei 0
         if (months < 0) { years--; months += 12; }
         const parts = [];
-        if (years  > 0) parts.push(years  === 1 ? '1 Jahr'   : `${years} Jahre`);
-        if (months > 0) parts.push(months === 1 ? '1 Monat'  : `${months} Monate`);
+        if (years  > 0) parts.push(years  === 1 ? '1 Jahr'  : `${years} Jahre`);
+        if (months > 0) parts.push(months === 1 ? '1 Monat' : `${months} Monate`);
         el.textContent = parts.join(' ') || 'Gerade angefangen';
       });
     })();
   </script>
 
-  <!-- Lightboxen Auto-Galerie -->
+  <!-- Galerien: wechseln nur, wenn sichtbar – Pause bei Hover, Fokus und "Bewegung reduzieren" -->
   <script>
     (() => {
-      const gallery = document.getElementById('lightboxen-gallery');
-      if (!gallery) return;
-      const imgs = gallery.querySelectorAll('img');
-      let idx = 0;
-      setInterval(() => {
-        imgs[idx].classList.remove('active');
-        idx = (idx + 1) % imgs.length;
-        imgs[idx].classList.add('active');
-      }, 2800);
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+      function autoRotate(root, interval, step) {
+        let timer = null, visible = false, paused = false, stopped = false;
+        const update = () => {
+          clearInterval(timer);
+          timer = null;
+          if (visible && !paused && !stopped && !reduceMotion.matches && !document.hidden) {
+            timer = setInterval(step, interval);
+          }
+        };
+        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: 0.3 }).observe(root);
+        root.addEventListener('mouseenter', () => { paused = true;  update(); });
+        root.addEventListener('mouseleave', () => { paused = false; update(); });
+        root.addEventListener('focusin',    () => { paused = true;  update(); });
+        root.addEventListener('focusout',   () => { paused = false; update(); });
+        document.addEventListener('visibilitychange', update);
+        reduceMotion.addEventListener('change', update);
+        return { stop() { stopped = true; update(); } };
+      }
+
+      // Portfolio-Karten mit mehreren Bildern
+      ['dtm-gallery', 'vehicle-gallery', 'lightboxen-gallery'].forEach(id => {
+        const gallery = document.getElementById(id);
+        if (!gallery) return;
+        const imgs = gallery.querySelectorAll('img');
+        let idx = 0;
+        autoRotate(gallery.closest('.portfolio-card'), 2800, () => {
+          imgs[idx].classList.remove('active');
+          idx = (idx + 1) % imgs.length;
+          imgs[idx].classList.add('active');
+        });
+      });
+
+      // netforum: Klick auf ein Vorschaubild stoppt den automatischen Wechsel
+      const mainImg = document.getElementById('gallery-main');
+      const thumbs  = Array.from(document.querySelectorAll('#gallery-thumbs img'));
+      if (!mainImg || !thumbs.length) return;
+      let current = 0;
+      const show = (i) => {
+        current = i;
+        mainImg.classList.add('is-fading');
+        setTimeout(() => {
+          mainImg.src = thumbs[i].dataset.src;
+          mainImg.dataset.full = thumbs[i].dataset.full;
+          mainImg.alt = thumbs[i].alt;
+          mainImg.classList.remove('is-fading');
+        }, 150);
+        thumbs.forEach((t, n) => {
+          t.classList.toggle('active', n === i);
+          t.setAttribute('aria-pressed', String(n === i));
+        });
+      };
+      const rotation = autoRotate(document.querySelector('.event-gallery'), 3200, () => show((current + 1) % thumbs.length));
+      thumbs.forEach((thumb, i) => {
+        const pick = () => { rotation.stop(); show(i); };
+        thumb.addEventListener('click', pick);
+        thumb.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+        });
+      });
     })();
   </script>
 
-  <!-- Stat Counter Animation -->
+  <!-- Zahlen hochzählen -->
   <script>
     (() => {
       const stats = document.querySelectorAll('.stat-card__number[data-count]');
-      if (!stats.length) return;
+      if (!stats.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const animate = (el) => {
         const target = parseInt(el.dataset.count, 10);
         const suffix = el.dataset.suffix || '';
@@ -2181,121 +2385,69 @@
     })();
   </script>
 
-  <!-- netforum Gallery: Click + Auto-Switch -->
+  <!-- Scroll-Animation: CSS, wo möglich – sonst GSAP aus dem eigenen Ordner (keine externen Anfragen) -->
   <script>
-    (() => {
-      const mainImg = document.getElementById('gallery-main');
-      const thumbs  = Array.from(document.querySelectorAll('#gallery-thumbs img'));
-      if (!mainImg || !thumbs.length) return;
-      mainImg.style.transition = 'opacity 0.25s';
-      let autoIdx = 0;
-
-      function showThumb(idx) {
-        autoIdx = idx;
-        mainImg.style.opacity = '0';
-        setTimeout(() => {
-          mainImg.src = thumbs[idx].src;
-          mainImg.alt = thumbs[idx].alt;
-          mainImg.style.opacity = '1';
-        }, 150);
-        thumbs.forEach(t => t.classList.remove('active'));
-        thumbs[idx].classList.add('active');
+    (async () => {
+      const html = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.dataset.animate = 'false';
+        return;
       }
+      html.style.setProperty('--start', '220');
+      html.style.setProperty('--hue',   '220');
+      html.style.setProperty('--end',   '340');
+      if (CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) return;
 
-      thumbs.forEach((thumb, i) => {
-        thumb.addEventListener('click', () => { showThumb(i); });
+      const load = (src) => new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = src; el.onload = resolve; el.onerror = reject;
+        document.head.append(el);
       });
-
-      setInterval(() => {
-        showThumb((autoIdx + 1) % thumbs.length);
-      }, 3200);
-    })();
-  </script>
-
-  <!-- DTM Website + Fahrzeugbeklebung Auto-Galerien -->
-  <script>
-    (['dtm-gallery', 'vehicle-gallery']).forEach(id => {
-      const gallery = document.getElementById(id);
-      if (!gallery) return;
-      const imgs = gallery.querySelectorAll('img');
-      let idx = 0;
-      setInterval(() => {
-        imgs[idx].classList.remove('active');
-        idx = (idx + 1) % imgs.length;
-        imgs[idx].classList.add('active');
-      }, 2800);
-    });
-  </script>
-
-  <!-- Scroll animation init (GSAP fallback for older browsers) -->
-  <script type="module">
-    // Set initial animation state
-    const html = document.documentElement;
-    html.dataset.theme    = html.dataset.theme    || 'dark';
-    html.dataset.animate  = 'true';
-    html.dataset.snap     = 'true';
-    html.dataset.syncScrollbar = 'true';
-    html.style.setProperty('--start', '220');
-    html.style.setProperty('--hue',   '220');
-    html.style.setProperty('--end',   '340');
-
-    // GSAP fallback only if CSS scroll-timeline is not supported
-    const needsGsap = !CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
-    if (needsGsap) {
-      const [{ default: gsap }, { default: ScrollTrigger }] = await Promise.all([
-        import('https://cdn.skypack.dev/gsap@3.12.0'),
-        import('https://cdn.skypack.dev/gsap@3.12.0/ScrollTrigger'),
-      ]);
+      try {
+        await load('assets/js/gsap.min.js');
+        await load('assets/js/ScrollTrigger.min.js');
+      } catch { return; }
+      const { gsap, ScrollTrigger } = window;
       gsap.registerPlugin(ScrollTrigger);
 
       const items = gsap.utils.toArray('.scroll-words ul li');
       gsap.set(items, { opacity: (i) => (i !== 0 ? 0.2 : 1) });
-
       const dimmer = gsap.timeline()
         .to(items.slice(1), { opacity: 1, stagger: 0.5 })
         .to(items.slice(0, items.length - 1), { opacity: 0.2, stagger: 0.5 }, 0);
-
       ScrollTrigger.create({
         trigger: items[0], endTrigger: items[items.length - 1],
         start: 'center center', end: 'center center',
         animation: dimmer, scrub: 0.2,
       });
-
       const scroller = gsap.timeline().fromTo(html, { '--hue': 220 }, { '--hue': 340, ease: 'none' });
       ScrollTrigger.create({
         trigger: items[0], endTrigger: items[items.length - 1],
         start: 'center center', end: 'center center',
         animation: scroller, scrub: 0.2,
       });
-    }
+    })();
   </script>
 
-  <!-- Autoplay-Fallback für gemutete Videos -->
+  <!-- Mobiles Menü -->
   <script>
-    window.addEventListener('load', () => {
-      document.querySelectorAll('video[muted]').forEach(v => {
-        v.play().catch(() => {});
+    (() => {
+      const hamburger  = document.querySelector('.hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const setOpen = (open) => {
+        mobileMenu.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      hamburger.addEventListener('click', () => setOpen(!mobileMenu.classList.contains('open')));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setOpen(false); hamburger.focus(); }
       });
-    });
+    })();
   </script>
 
-  <!-- Hamburger Menu -->
-  <script>
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
-    });
-  </script>
 
 </body>
 </html>
